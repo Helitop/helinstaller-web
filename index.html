@@ -5,896 +5,415 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Helinstaller — System Hub</title>
-  <link rel="icon" type="image/png" href="icons/helinstaller.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23C69AF5'/%3E%3Cstop offset='100%25' stop-color='%23B892EE'/%3E%3C/linearGradient%3E%3CradialGradient id='c1' cx='24' cy='78' r='36' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23CFF7F8'/%3E%3Cstop offset='100%25' stop-color='%23CFF7F8' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='c2' cx='76' cy='22' r='36' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23CFF7F8'/%3E%3Cstop offset='100%25' stop-color='%23CFF7F8' stop-opacity='0'/%3E%3C/radialGradient%3E%3CclipPath id='h'%3E%3Cpath d='M26,22H41V30H33.5V38H41V46H33.5V53.5H41V61.5H33.5V77.5H26Z M41,46H59V53.5H41Z M66.5,22H74V77.5H59V69.5H66.5V61.5H59V53.5H66.5V46H59V38H66.5Z'/%3E%3C/clipPath%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%23FFFFFF'/%3E%3Cg clip-path='url(%23h)'%3E%3Crect width='100' height='100' fill='url(%23g)'/%3E%3Crect width='100' height='100' fill='url(%23c1)'/%3E%3Crect width='100' height='100' fill='url(%23c2)'/%3E%3C/g%3E%3C/svg%3E">
   <meta name="description" content="Helinstaller 2.0: центр настройки Windows (Uno + WinUI 3, MD3, WinGet, Office 2024, Sunburst-сканер дисков, Ventoy + OOBE) и Android (Shizuku, Debloater, Split APK)." />
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* =========================================================
-       MD3 TOKENS (Dark / Light + живые акценты как в 2.0.0)
-       ========================================================= */
     :root {
       --ease-m3: cubic-bezier(0.2, 0, 0, 1);
-      --ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
-      --radius-xl: 28px;
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --radius-pill: 9999px;
-      --cyan-brand: #CFF8F8;
+      --ease-emph: cubic-bezier(0.05, 0.7, 0.1, 1);
+      --r-xl: 28px; --r-lg: 22px; --r-md: 16px; --r-pill: 9999px;
     }
 
-    /* Dark surfaces (default) */
     html[data-color-scheme="dark"] {
       color-scheme: dark;
-      --bg: #111016;
-      --surface-low: #191820;
-      --surface: #1F1D27;
-      --surface-high: #292633;
-      --surface-highest: #343040;
-      --on-surface: #E7E1EC;
-      --on-surface-variant: #C4BDD0;
-      --outline-variant: rgba(202, 196, 208, 0.14);
-      --scrim-soft: rgba(255, 255, 255, 0.05);
+      --bg: #111016; --surface-low: #191820; --surface: #1F1D27;
+      --surface-high: #292633; --surface-highest: #343040;
+      --on-surface: #E7E1EC; --on-surface-var: #C4BDD0;
+      --outline: rgba(202, 196, 208, 0.14); --scrim: rgba(255, 255, 255, 0.05);
       --header-bg: rgba(17, 16, 22, 0.82);
-
-      --primary: #CFA8FF;
-      --on-primary: #34105F;
-      --primary-container: #4E277D;
-      --on-primary-container: #EEDCFF;
-      --secondary-container: #3E364E;
-      --on-secondary-container: #E8DEF8;
-      --tertiary-container: #14494E;
-      --on-tertiary-container: #C9F5F5;
-      --hero-grad-a: #FFFFFF;
-      --hero-grad-b: #CFA8FF;
-      --hero-grad-c: #C4F6F6;
-      --ambient-1: rgba(192, 132, 252, 0.22);
-      --ambient-2: rgba(196, 246, 246, 0.13);
+      --primary: #CFA8FF; --on-primary: #34105F;
+      --primary-c: #4E277D; --on-primary-c: #EEDCFF;
+      --secondary-c: #3E364E; --on-secondary-c: #E8DEF8;
+      --tertiary-c: #14494E; --on-tertiary-c: #C9F5F5;
+      --ga: #FFFFFF; --gb: #CFA8FF; --gc: #C4F6F6;
+      --amb1: rgba(192, 132, 252, 0.22); --amb2: rgba(196, 246, 246, 0.13);
     }
 
-    /* Light surfaces */
     html[data-color-scheme="light"] {
       color-scheme: light;
-      --bg: #FAF7FD;
-      --surface-low: #F3EEF9;
-      --surface: #ECE5F4;
-      --surface-high: #E5DDEE;
-      --surface-highest: #DDD3E8;
-      --on-surface: #1C1A21;
-      --on-surface-variant: #4D4657;
-      --outline-variant: rgba(77, 70, 87, 0.14);
-      --scrim-soft: rgba(28, 26, 33, 0.05);
+      --bg: #FAF7FD; --surface-low: #F3EEF9; --surface: #ECE5F4;
+      --surface-high: #E5DDEE; --surface-highest: #DDD3E8;
+      --on-surface: #1C1A21; --on-surface-var: #4D4657;
+      --outline: rgba(77, 70, 87, 0.14); --scrim: rgba(28, 26, 33, 0.05);
       --header-bg: rgba(250, 247, 253, 0.84);
-
-      --primary: #7B3EB8;
-      --on-primary: #FFFFFF;
-      --primary-container: #EEDCFF;
-      --on-primary-container: #2E0959;
-      --secondary-container: #E6DEF0;
-      --on-secondary-container: #21182F;
-      --tertiary-container: #CBEFEF;
-      --on-tertiary-container: #003737;
-      --hero-grad-a: #1C1A21;
-      --hero-grad-b: #7B3EB8;
-      --hero-grad-c: #0E7490;
-      --ambient-1: rgba(155, 71, 206, 0.14);
-      --ambient-2: rgba(6, 182, 212, 0.10);
+      --primary: #7B3EB8; --on-primary: #FFFFFF;
+      --primary-c: #EEDCFF; --on-primary-c: #2E0959;
+      --secondary-c: #E6DEF0; --on-secondary-c: #21182F;
+      --tertiary-c: #CBEFEF; --on-tertiary-c: #003737;
+      --ga: #1C1A21; --gb: #7B3EB8; --gc: #0E7490;
+      --amb1: rgba(155, 71, 206, 0.14); --amb2: rgba(6, 182, 212, 0.10);
     }
 
-    /* Живые палитры из PersonalizationService (2.0.0) */
     html[data-color-scheme="dark"][data-accent="pitch"] {
-      --bg: #08080A;
-      --surface-low: #101014;
-      --surface: #16161B;
-      --surface-high: #202027;
-      --surface-highest: #2A2A33;
-      --primary: #E0C3FF;
-      --on-primary: #210742;
-      --primary-container: #2D243A;
-      --on-primary-container: #F2E7FF;
-      --secondary-container: #27272F;
-      --on-secondary-container: #F4F4F5;
-      --hero-grad-b: #E0C3FF;
-      --hero-grad-c: #A1A1AA;
-      --ambient-1: rgba(168, 85, 247, 0.16);
-      --ambient-2: rgba(255, 255, 255, 0.05);
+      --bg: #08080A; --surface-low: #101014; --surface: #16161B; --surface-high: #202027; --surface-highest: #2A2A33;
+      --primary: #E0C3FF; --on-primary: #210742; --primary-c: #2D243A; --on-primary-c: #F2E7FF;
+      --secondary-c: #27272F; --on-secondary-c: #F4F4F5; --gb: #E0C3FF; --gc: #A1A1AA;
+      --amb1: rgba(168, 85, 247, 0.16); --amb2: rgba(255, 255, 255, 0.05);
     }
     html[data-color-scheme="light"][data-accent="pitch"] {
-      --primary: #27272A;
-      --on-primary: #FFFFFF;
-      --primary-container: #E4E4E7;
-      --on-primary-container: #18181B;
-      --hero-grad-b: #3F3F46;
-      --hero-grad-c: #71717A;
+      --primary: #27272A; --on-primary: #FFFFFF; --primary-c: #E4E4E7; --on-primary-c: #18181B;
+      --gb: #3F3F46; --gc: #71717A;
     }
 
     html[data-color-scheme="dark"][data-accent="neon"] {
-      --primary: #67E8F9;
-      --on-primary: #00353D;
-      --primary-container: #701A75;
-      --on-primary-container: #FDE7FF;
-      --secondary-container: #233B44;
-      --on-secondary-container: #CFFAFE;
-      --hero-grad-b: #67E8F9;
-      --hero-grad-c: #F0ABFC;
-      --ambient-1: rgba(162, 28, 175, 0.24);
-      --ambient-2: rgba(34, 211, 238, 0.16);
+      --primary: #67E8F9; --on-primary: #00353D; --primary-c: #701A75; --on-primary-c: #FDE7FF;
+      --secondary-c: #233B44; --on-secondary-c: #CFFAFE; --gb: #67E8F9; --gc: #F0ABFC;
+      --amb1: rgba(162, 28, 175, 0.24); --amb2: rgba(34, 211, 238, 0.16);
     }
     html[data-color-scheme="light"][data-accent="neon"] {
-      --primary: #A21CAF;
-      --on-primary: #FFFFFF;
-      --primary-container: #FAE8FF;
-      --on-primary-container: #4A044E;
-      --secondary-container: #CFFAFE;
-      --on-secondary-container: #164E63;
-      --hero-grad-b: #A21CAF;
-      --hero-grad-c: #0891B2;
+      --primary: #A21CAF; --on-primary: #FFFFFF; --primary-c: #FAE8FF; --on-primary-c: #4A044E;
+      --secondary-c: #CFFAFE; --on-secondary-c: #164E63; --gb: #A21CAF; --gc: #0891B2;
     }
 
     html[data-color-scheme="dark"][data-accent="emerald"] {
-      --primary: #6EE7B7;
-      --on-primary: #022C22;
-      --primary-container: #065F46;
-      --on-primary-container: #D1FAE5;
-      --secondary-container: #1E3A34;
-      --on-secondary-container: #CCFBF1;
-      --hero-grad-b: #6EE7B7;
-      --hero-grad-c: #99F6E4;
-      --ambient-1: rgba(16, 185, 129, 0.20);
-      --ambient-2: rgba(94, 234, 212, 0.12);
+      --primary: #6EE7B7; --on-primary: #022C22; --primary-c: #065F46; --on-primary-c: #D1FAE5;
+      --secondary-c: #1E3A34; --on-secondary-c: #CCFBF1; --gb: #6EE7B7; --gc: #99F6E4;
+      --amb1: rgba(16, 185, 129, 0.20); --amb2: rgba(94, 234, 212, 0.12);
     }
     html[data-color-scheme="light"][data-accent="emerald"] {
-      --primary: #059669;
-      --on-primary: #FFFFFF;
-      --primary-container: #D1FAE5;
-      --on-primary-container: #064E3B;
-      --secondary-container: #CCFBF1;
-      --on-secondary-container: #134E4A;
-      --hero-grad-b: #059669;
-      --hero-grad-c: #0D9488;
+      --primary: #059669; --on-primary: #FFFFFF; --primary-c: #D1FAE5; --on-primary-c: #064E3B;
+      --secondary-c: #CCFBF1; --on-secondary-c: #134E4A; --gb: #059669; --gc: #0D9488;
     }
 
     html[data-color-scheme="dark"][data-accent="pastel"] {
-      --primary: #F5A9B8;
-      --on-primary: #4A1525;
-      --primary-container: #5C3042;
-      --on-primary-container: #FDE2E9;
-      --secondary-container: #3E2D38;
-      --on-secondary-container: #F8DDE5;
-      --hero-grad-b: #F5A9B8;
-      --hero-grad-c: #E9D5FF;
-      --ambient-1: rgba(216, 130, 157, 0.22);
-      --ambient-2: rgba(233, 213, 255, 0.12);
+      --primary: #F5A9B8; --on-primary: #4A1525; --primary-c: #5C3042; --on-primary-c: #FDE2E9;
+      --secondary-c: #3E2D38; --on-secondary-c: #F8DDE5; --gb: #F5A9B8; --gc: #E9D5FF;
+      --amb1: rgba(216, 130, 157, 0.22); --amb2: rgba(233, 213, 255, 0.12);
     }
     html[data-color-scheme="light"][data-accent="pastel"] {
-      --primary: #B84A6F;
-      --on-primary: #FFFFFF;
-      --primary-container: #FDE2E9;
-      --on-primary-container: #4A1525;
-      --secondary-container: #F3E5EC;
-      --on-secondary-container: #3E202E;
-      --hero-grad-b: #B84A6F;
-      --hero-grad-c: #9333EA;
+      --primary: #B84A6F; --on-primary: #FFFFFF; --primary-c: #FDE2E9; --on-primary-c: #4A1525;
+      --secondary-c: #F3E5EC; --on-secondary-c: #3E202E; --gb: #B84A6F; --gc: #9333EA;
     }
 
-    /* =========================================================
-       BASE & AMBIENT
-       ========================================================= */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background-color: var(--bg);
-      color: var(--on-surface);
+      min-height: 100vh; display: flex; flex-direction: column;
+      background: var(--bg); color: var(--on-surface);
       font-family: "Roboto Flex", system-ui, -apple-system, sans-serif;
-      line-height: 1.5;
-      transition: background-color 0.3s var(--ease-m3), color 0.3s var(--ease-m3);
-      overflow-x: hidden;
+      line-height: 1.5; overflow-x: hidden;
+      transition: background 0.3s var(--ease-m3), color 0.3s var(--ease-m3);
     }
-
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; }
 
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .ambient-blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
-      transition: background 0.5s var(--ease-m3);
-    }
-    .ambient-blob.one {
-      width: 520px;
-      height: 520px;
-      top: -180px;
-      left: 50%;
-      transform: translateX(-68%);
-      background: radial-gradient(circle, var(--ambient-1) 0%, transparent 70%);
-    }
-    .ambient-blob.two {
-      width: 460px;
-      height: 460px;
-      top: 120px;
-      left: 50%;
-      transform: translateX(-5%);
-      background: radial-gradient(circle, var(--ambient-2) 0%, transparent 70%);
-    }
+    .ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(90px); transition: background 0.5s var(--ease-m3); }
+    .blob.a { width: 520px; height: 520px; top: -180px; left: 50%; transform: translateX(-68%); background: radial-gradient(circle, var(--amb1), transparent 70%); }
+    .blob.b { width: 460px; height: 460px; top: 120px; left: 50%; transform: translateX(-5%); background: radial-gradient(circle, var(--amb2), transparent 70%); }
 
-    /* =========================================================
-       TOP APP BAR (MD3)
-       ========================================================= */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--header-bg);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      border-bottom: 1px solid var(--outline-variant);
-      padding: 12px 20px;
+      position: sticky; top: 0; z-index: 100; padding: 12px 20px;
+      background: var(--header-bg); border-bottom: 1px solid var(--outline);
+      backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
-
-    .nav-wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+    .nav { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-tile {
+      width: 38px; height: 38px; border-radius: 12px; background: #fff;
+      border: 1px solid var(--outline); display: grid; place-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,.12);
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--surface-high);
-      border: 1px solid var(--outline-variant);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
-
-    .brand-badge img {
-      width: 26px;
-      height: 26px;
-      object-fit: contain;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand-tile svg { width: 32px; height: 32px; display: block; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
 
     .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-pill);
-      border: none;
-      background: var(--surface-high);
-      color: var(--on-surface-variant);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: background 0.2s var(--ease-m3), transform 0.2s var(--ease-m3), color 0.2s var(--ease-m3);
+      width: 40px; height: 40px; border-radius: var(--r-pill); border: none;
+      background: var(--surface-high); color: var(--on-surface-var);
+      display: grid; place-items: center; cursor: pointer; transition: background .2s, transform .2s, color .2s;
     }
-    .icon-btn:hover {
-      background: var(--surface-highest);
-      color: var(--on-surface);
-      transform: translateY(-1px);
-    }
+    .icon-btn:hover { background: var(--surface-highest); color: var(--on-surface); transform: translateY(-1px); }
 
-    .btn-github {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      height: 40px;
-      padding: 0 16px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-high);
-      color: var(--on-surface);
-      font-size: 0.86rem;
-      font-weight: 600;
-      transition: background 0.2s var(--ease-m3), transform 0.2s var(--ease-m3);
+    .btn-gh {
+      display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px;
+      border-radius: var(--r-pill); background: var(--surface-high); font-size: .86rem; font-weight: 600;
+      transition: background .2s, transform .2s;
     }
-    .btn-github:hover {
-      background: var(--surface-highest);
-      transform: translateY(-1px);
-    }
+    .btn-gh:hover { background: var(--surface-highest); transform: translateY(-1px); }
 
-    /* =========================================================
-       HERO + SEGMENTED PLATFORM SWITCHER
-       ========================================================= */
-    .hero {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 46px 20px 24px;
-      text-align: center;
-    }
-
+    .hero { max-width: 980px; margin: 0 auto; padding: 44px 20px 24px; text-align: center; }
     .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 16px;
-      border-radius: var(--radius-pill);
-      background: var(--secondary-container);
-      color: var(--on-secondary-container);
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-      transition: background 0.3s var(--ease-m3), color 0.3s var(--ease-m3);
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px;
+      border-radius: var(--r-pill); background: var(--secondary-c); color: var(--on-secondary-c);
+      font-size: .82rem; font-weight: 600; margin-bottom: 18px;
     }
-    .hero-pill .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--primary);
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.35rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      margin-bottom: 14px;
-    }
+    .hero-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+    .hero h1 { font-size: clamp(2.1rem, 5vw, 3.35rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 14px; }
     .hero h1 span {
-      background: linear-gradient(125deg, var(--hero-grad-a) 15%, var(--hero-grad-b) 62%, var(--hero-grad-c) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      background: linear-gradient(125deg, var(--ga) 15%, var(--gb) 62%, var(--gc) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
+    .hero-sub { max-width: 660px; margin: 0 auto 26px; font-size: 1.03rem; color: var(--on-surface-var); }
 
-    .hero-sub {
-      max-width: 660px;
-      margin: 0 auto 26px;
-      font-size: 1.03rem;
-      color: var(--on-surface-variant);
+    .plat-switch {
+      display: inline-flex; position: relative; padding: 5px; gap: 4px;
+      background: var(--surface-low); border: 1px solid var(--outline); border-radius: var(--r-pill);
     }
+    .plat-glider {
+      position: absolute; top: 5px; bottom: 5px; left: 5px; width: 0; border-radius: var(--r-pill);
+      background: var(--primary); z-index: 1; pointer-events: none;
+      transition: transform .32s var(--ease-emph), width .32s var(--ease-emph), background .3s;
+    }
+    .plat-btn {
+      position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px;
+      border: none; background: transparent; color: var(--on-surface-var);
+      padding: 10px 22px; border-radius: var(--r-pill); font-size: .92rem; font-weight: 700; cursor: pointer;
+      transition: color .25s;
+    }
+    .plat-btn.active { color: var(--on-primary); }
 
-    .platform-switch {
-      display: inline-flex;
-      position: relative;
-      background: var(--surface-low);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--radius-pill);
-      padding: 5px;
-      gap: 4px;
-    }
-    .platform-glider {
-      position: absolute;
-      top: 5px;
-      bottom: 5px;
-      left: 5px;
-      width: 0;
-      border-radius: var(--radius-pill);
-      background: var(--primary);
-      transition: transform 0.32s var(--ease-emphasized), width 0.32s var(--ease-emphasized), background 0.3s var(--ease-m3);
-      z-index: 1;
-      pointer-events: none;
-    }
-    .platform-btn {
-      position: relative;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: none;
-      background: transparent;
-      color: var(--on-surface-variant);
-      padding: 10px 22px;
-      border-radius: var(--radius-pill);
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: color 0.25s var(--ease-m3);
-    }
-    .platform-btn.active {
-      color: var(--on-primary);
-    }
+    .wrap { max-width: 980px; width: 100%; margin: 0 auto; padding: 0 20px 64px; display: flex; flex-direction: column; gap: 20px; }
+    .panel { display: none; }
+    .panel.active { display: block; animation: enter .38s var(--ease-emph) forwards; }
+    @keyframes enter { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-    /* =========================================================
-       MAIN MD3 SURFACE CONTAINER
-       ========================================================= */
-    .main-wrap {
-      max-width: 960px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 20px 64px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
+    .sheet {
+      background: var(--surface-low); border: 1px solid var(--outline); border-radius: var(--r-xl);
+      padding: 28px; display: flex; flex-direction: column; gap: 22px;
+      transition: background .3s, border-color .3s;
     }
+    @media (max-width: 600px) { .sheet { padding: 20px 16px; border-radius: 24px; } }
 
-    .platform-panel {
-      display: none;
+    .sheet-brand { display: flex; align-items: center; gap: 16px; }
+    .icon-box {
+      width: 68px; height: 68px; border-radius: 20px; background: #fff;
+      border: 1px solid var(--outline); display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(0,0,0,.14); transition: transform .3s var(--ease-emph);
     }
-    .platform-panel.active {
-      display: block;
-      animation: panelEnter 0.38s var(--ease-emphasized) forwards;
-    }
-    @keyframes panelEnter {
-      from { opacity: 0; transform: translateY(16px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    .sheet-brand:hover .icon-box { transform: scale(1.06) rotate(-3deg); }
+    .icon-box svg { width: 58px; height: 58px; display: block; }
 
-    .md3-sheet {
-      background: var(--surface-low);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--radius-xl);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-      transition: background 0.3s var(--ease-m3), border-color 0.3s var(--ease-m3);
-    }
-
-    @media (max-width: 600px) {
-      .md3-sheet { padding: 20px 16px; border-radius: 24px; }
-    }
-
-    .sheet-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .sheet-brand {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .app-icon-box {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: var(--surface-high);
-      border: 1px solid var(--outline-variant);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: transform 0.3s var(--ease-emphasized);
-    }
-    .sheet-brand:hover .app-icon-box {
-      transform: scale(1.06) rotate(-3deg);
-    }
-    .app-icon-box img {
-      width: 44px;
-      height: 44px;
-      object-fit: contain;
-    }
-
-    .badge-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
     .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 11px;
-      border-radius: var(--radius-pill);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      background: var(--primary-container);
-      color: var(--on-primary-container);
+      display: inline-flex; align-items: center; padding: 4px 11px; border-radius: var(--r-pill);
+      font-size: .74rem; font-weight: 700; background: var(--primary-c); color: var(--on-primary-c);
     }
-    .chip.neutral {
-      background: var(--surface-high);
-      color: var(--on-surface-variant);
-    }
-    .chip.teal {
-      background: var(--tertiary-container);
-      color: var(--on-tertiary-container);
-    }
+    .chip.n { background: var(--surface-high); color: var(--on-surface-var); }
+    .chip.t { background: var(--tertiary-c); color: var(--on-tertiary-c); }
+    .sheet-title { font-size: clamp(1.45rem, 3vw, 1.9rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .sheet-desc { font-size: .96rem; color: var(--on-surface-var); max-width: 740px; }
 
-    .sheet-title {
-      font-size: clamp(1.45rem, 3vw, 1.9rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .sheet-desc {
-      font-size: 0.96rem;
-      color: var(--on-surface-variant);
-      max-width: 720px;
-    }
-
-    /* Интерактивная полоска пресетов персонализации (только Windows) */
     .palette-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      border: 1px solid var(--outline-variant);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--outline);
     }
-    .palette-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .palette-meta strong {
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-    .palette-meta span {
-      font-size: 0.78rem;
-      color: var(--on-surface-variant);
-    }
-    .swatch-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .palette-meta strong { display: block; font-size: .88rem; }
+    .palette-meta span { font-size: .78rem; color: var(--on-surface-var); }
+    .swatches { display: flex; gap: 10px; }
     .swatch {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      padding: 2px;
-      background: transparent;
-      cursor: pointer;
-      transition: transform 0.2s var(--ease-m3), border-color 0.2s var(--ease-m3);
+      width: 36px; height: 36px; border-radius: 50%; border: 2px solid transparent; padding: 2px;
+      background: transparent; cursor: pointer; transition: transform .2s, border-color .2s;
     }
     .swatch:hover { transform: scale(1.08); }
     .swatch.active { border-color: var(--primary); }
-    .swatch-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      display: block;
-    }
+    .swatch span { display: block; width: 100%; height: 100%; border-radius: 50%; }
 
-    /* Внутренние вкладки (Обзор / Источники) */
-    .inner-tabs-wrap {
-      display: flex;
-      align-items: center;
+    /* CAROUSEL (WINDOWS) */
+    .carousel { display: flex; flex-direction: column; gap: 12px; }
+    .car-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .car-head h3 { font-size: .96rem; font-weight: 700; }
+    .car-head span { font-size: .8rem; color: var(--on-surface-var); }
+    .car-btns { display: flex; gap: 6px; }
+    .car-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: var(--surface-high); color: var(--on-surface);
+      display: grid; place-items: center; cursor: pointer; transition: background .2s, transform .2s, opacity .2s;
     }
+    .car-btn:hover { background: var(--surface-highest); transform: scale(1.05); }
+    .car-btn:disabled { opacity: .35; cursor: default; transform: none; }
+
+    .car-track {
+      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-behavior: smooth; scrollbar-width: none; padding: 2px 2px 6px;
+    }
+    .car-track::-webkit-scrollbar { display: none; }
+    .slide {
+      scroll-snap-align: center; flex: 0 0 88%; background: var(--surface);
+      border: 1px solid var(--outline); border-radius: var(--r-lg); overflow: hidden;
+      cursor: zoom-in; display: flex; flex-direction: column; transition: border-color .2s;
+    }
+    .slide:hover { border-color: var(--primary); }
+    @media (min-width: 720px) { .slide { flex: 0 0 78%; } }
+
+    .shot-media {
+      position: relative; width: 100%; aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, var(--surface-high), var(--surface));
+      display: grid; place-items: center; overflow: hidden;
+    }
+    .shot-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s var(--ease-emph); }
+    .slide:hover .shot-media img { transform: scale(1.015); }
+    .shot-ph { display: none; flex-direction: column; align-items: center; gap: 8px; padding: 20px; text-align: center; color: var(--on-surface-var); }
+    .shot-media.missing img { display: none; }
+    .shot-media.missing .shot-ph { display: flex; }
+    .shot-ph svg { width: 32px; height: 32px; opacity: .55; color: var(--primary); }
+    .shot-ph code { font-size: .72rem; padding: 3px 9px; border-radius: 8px; background: var(--surface-highest); font-family: ui-monospace, Consolas, monospace; }
+
+    .shot-cap { padding: 12px 16px; border-top: 1px solid var(--outline); }
+    .shot-cap strong { display: block; font-size: .88rem; }
+    .shot-cap span { font-size: .78rem; color: var(--on-surface-var); }
+
+    .car-dots { display: flex; justify-content: center; gap: 6px; }
+    .car-dot {
+      width: 8px; height: 8px; border-radius: var(--r-pill); border: none;
+      background: var(--surface-highest); cursor: pointer; padding: 0;
+      transition: width .25s var(--ease-emph), background .25s;
+    }
+    .car-dot.active { width: 24px; background: var(--primary); }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 500; background: rgba(8,7,12,.88);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lightbox.open { display: flex; animation: fade .2s var(--ease-m3); }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .lb-inner { max-width: min(1160px, 96vw); max-height: 92vh; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .lb-img { max-width: 100%; max-height: 80vh; border-radius: 18px; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 70px rgba(0,0,0,.7); object-fit: contain; background: #141218; }
+    .lb-cap { color: #E7E1EC; font-size: .92rem; text-align: center; }
+    .lb-cap strong { color: #fff; margin-right: 6px; }
+    .lb-btn {
+      position: fixed; width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.18); background: rgba(31,29,39,.85); color: #fff;
+      display: grid; place-items: center; cursor: pointer; transition: background .2s, transform .2s;
+    }
+    .lb-btn:hover { background: rgba(78,39,125,.9); }
+    .lb-close { top: 18px; right: 18px; }
+    .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+    /* TABS */
     .inner-tabs {
-      position: relative;
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--radius-pill);
-      padding: 4px;
+      position: relative; display: inline-flex; width: fit-content; padding: 4px;
+      background: var(--surface); border: 1px solid var(--outline); border-radius: var(--r-pill);
     }
     .inner-glider {
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      left: 4px;
-      width: 0;
-      border-radius: var(--radius-pill);
-      background: var(--secondary-container);
-      transition: transform 0.28s var(--ease-emphasized), width 0.28s var(--ease-emphasized);
-      z-index: 1;
-      pointer-events: none;
+      position: absolute; top: 4px; bottom: 4px; left: 4px; width: 0; border-radius: var(--r-pill);
+      background: var(--secondary-c); z-index: 1; pointer-events: none;
+      transition: transform .28s var(--ease-emph), width .28s var(--ease-emph);
     }
-    .inner-tab-btn {
-      position: relative;
-      z-index: 2;
-      border: none;
-      background: transparent;
-      color: var(--on-surface-variant);
-      padding: 8px 18px;
-      border-radius: var(--radius-pill);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: color 0.2s var(--ease-m3);
+    .inner-tab {
+      position: relative; z-index: 2; border: none; background: transparent;
+      color: var(--on-surface-var); padding: 8px 18px; border-radius: var(--r-pill);
+      font-size: .85rem; font-weight: 600; cursor: pointer; transition: color .2s;
     }
-    .inner-tab-btn.active {
-      color: var(--on-secondary-container);
-    }
+    .inner-tab.active { color: var(--on-secondary-c); }
 
-    .tab-pane {
-      display: none;
-    }
-    .tab-pane.active {
-      display: block;
-      animation: paneFade 0.28s var(--ease-m3) forwards;
-    }
-    @keyframes paneFade {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .pane { display: none; }
+    .pane.active { display: block; animation: pfade .28s var(--ease-m3) forwards; }
+    @keyframes pfade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Карточки фич и источников */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    @media (max-width: 680px) {
-      .cards-grid { grid-template-columns: 1fr; }
-    }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
 
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      transition: background 0.2s var(--ease-m3), transform 0.2s var(--ease-m3), border-color 0.2s var(--ease-m3);
+    .f-card {
+      background: var(--surface); border: 1px solid var(--outline); border-radius: var(--r-lg);
+      padding: 18px; display: flex; align-items: flex-start; gap: 14px; transition: background .2s, transform .2s;
     }
-    .feature-card:hover {
-      background: var(--surface-high);
-      transform: translateY(-2px);
+    .f-card:hover { background: var(--surface-high); transform: translateY(-2px); }
+    .f-ico {
+      width: 42px; height: 42px; border-radius: 14px; background: var(--primary-c); color: var(--on-primary-c);
+      display: grid; place-items: center; flex-shrink: 0;
     }
-    .feature-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .feature-icon.alt {
-      background: var(--secondary-container);
-      color: var(--on-secondary-container);
-    }
-    .feature-icon.teal {
-      background: var(--tertiary-container);
-      color: var(--on-tertiary-container);
-    }
-    .feature-icon svg {
-      width: 22px;
-      height: 22px;
-    }
-    .feature-body h3 {
-      font-size: 0.98rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: var(--on-surface);
-    }
-    .feature-body p {
-      font-size: 0.855rem;
-      color: var(--on-surface-variant);
-      line-height: 1.45;
-    }
+    .f-ico.alt { background: var(--secondary-c); color: var(--on-secondary-c); }
+    .f-ico.t { background: var(--tertiary-c); color: var(--on-tertiary-c); }
+    .f-ico svg { width: 22px; height: 22px; }
+    .f-card h3 { font-size: .98rem; font-weight: 700; margin-bottom: 4px; }
+    .f-card p { font-size: .855rem; color: var(--on-surface-var); line-height: 1.45; }
 
-    .resource-card {
-      background: var(--surface);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: background 0.2s var(--ease-m3), transform 0.2s var(--ease-m3), border-color 0.2s var(--ease-m3);
+    .r-card {
+      background: var(--surface); border: 1px solid var(--outline); border-radius: var(--r-md);
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 6px;
+      transition: background .2s, transform .2s, border-color .2s;
     }
-    .resource-card:hover {
-      background: var(--surface-high);
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
-    .resource-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .resource-head h3 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-    .resource-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-highest);
-      color: var(--on-surface-variant);
-    }
-    .resource-card p {
-      font-size: 0.84rem;
-      color: var(--on-surface-variant);
-      line-height: 1.45;
-    }
+    .r-card:hover { background: var(--surface-high); border-color: var(--primary); transform: translateY(-2px); }
+    .r-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .r-head h3 { font-size: .95rem; font-weight: 700; color: var(--primary); }
+    .r-tag { font-size: .72rem; font-weight: 600; padding: 3px 9px; border-radius: var(--r-pill); background: var(--surface-highest); color: var(--on-surface-var); }
+    .r-card p { font-size: .84rem; color: var(--on-surface-var); line-height: 1.45; }
 
-    /* Кнопки скачивания (MD3 Filled & Tonal + ripple) */
-    .cta-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn-filled {
-      position: relative;
-      overflow: hidden;
-      flex: 1;
-      min-width: 240px;
-      height: 54px;
-      padding: 0 24px;
-      border-radius: var(--radius-pill);
-      background: var(--primary);
-      color: var(--on-primary);
-      font-size: 0.98rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.2s var(--ease-m3), opacity 0.2s var(--ease-m3), box-shadow 0.2s var(--ease-m3);
+      position: relative; overflow: hidden; flex: 1; min-width: 240px; height: 54px; padding: 0 24px;
+      border-radius: var(--r-pill); background: var(--primary); color: var(--on-primary);
+      font-size: .98rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      cursor: pointer; border: none; transition: transform .2s, opacity .2s, box-shadow .2s;
     }
-    .btn-filled:hover {
-      transform: translateY(-2px);
-      opacity: 0.94;
-      box-shadow: 0 10px 26px -10px var(--primary);
-    }
+    .btn-filled:hover { transform: translateY(-2px); opacity: .94; box-shadow: 0 10px 26px -10px var(--primary); }
     .btn-tonal {
-      height: 54px;
-      padding: 0 22px;
-      border-radius: var(--radius-pill);
-      background: var(--secondary-container);
-      color: var(--on-secondary-container);
-      font-size: 0.92rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background 0.2s var(--ease-m3), transform 0.2s var(--ease-m3);
+      height: 54px; padding: 0 22px; border-radius: var(--r-pill);
+      background: var(--secondary-c); color: var(--on-secondary-c);
+      font-size: .92rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center;
+      transition: background .2s, transform .2s;
     }
-    .btn-tonal:hover {
-      background: var(--surface-highest);
-      transform: translateY(-2px);
-    }
+    .btn-tonal:hover { background: var(--surface-highest); transform: translateY(-2px); }
+    .ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: .22; transform: scale(0); animation: rip .55s var(--ease-m3) forwards; pointer-events: none; }
+    @keyframes rip { to { transform: scale(4); opacity: 0; } }
 
-    .ripple-dot {
-      position: absolute;
-      border-radius: 50%;
-      background: currentColor;
-      opacity: 0.22;
-      transform: scale(0);
-      animation: rippleAnim 0.55s var(--ease-m3) forwards;
-      pointer-events: none;
+    .qr {
+      background: var(--surface); border: 1px dashed var(--outline); border-radius: var(--r-lg);
+      padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    @keyframes rippleAnim {
-      to { transform: scale(4); opacity: 0; }
-    }
-
-    /* QR баннер для Android на вкладке Windows */
-    .qr-banner {
-      background: var(--surface);
-      border: 1px dashed var(--outline-variant);
-      border-radius: var(--radius-lg);
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .qr-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .qr-meta strong {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.94rem;
-      color: var(--primary);
-    }
-    .qr-meta span {
-      font-size: 0.84rem;
-      color: var(--on-surface-variant);
-    }
-    .qr-box {
-      width: 78px;
-      height: 78px;
-      padding: 5px;
-      border-radius: 14px;
-      background: #FFFFFF;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      transition: transform 0.25s var(--ease-emphasized);
-    }
-    .qr-banner:hover .qr-box { transform: scale(1.06); }
+    .qr strong { display: inline-flex; align-items: center; gap: 7px; font-size: .94rem; color: var(--primary); margin-bottom: 3px; }
+    .qr span { display: block; font-size: .84rem; color: var(--on-surface-var); }
+    .qr-box { width: 78px; height: 78px; padding: 5px; border-radius: 14px; background: #fff; flex-shrink: 0; display: grid; place-items: center; transition: transform .25s var(--ease-emph); }
+    .qr:hover .qr-box { transform: scale(1.06); }
     .qr-box img { width: 100%; height: 100%; display: block; border-radius: 6px; }
 
-    /* Стек чипы */
-    .stack-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      padding-top: 4px;
-    }
-    .stack-chip {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--scrim-soft);
-      border: 1px solid var(--outline-variant);
-      color: var(--on-surface-variant);
-    }
+    .stack { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+    .stack span { font-size: .78rem; font-weight: 600; padding: 5px 12px; border-radius: var(--r-pill); background: var(--scrim); border: 1px solid var(--outline); color: var(--on-surface-var); }
 
-    footer {
-      margin-top: auto;
-      border-top: 1px solid var(--outline-variant);
-      padding: 24px 20px;
-      text-align: center;
-      font-size: 0.84rem;
-      color: var(--on-surface-variant);
-    }
-    footer a {
-      color: var(--primary);
-      font-weight: 600;
-    }
+    footer { margin-top: auto; border-top: 1px solid var(--outline); padding: 24px 20px; text-align: center; font-size: .84rem; color: var(--on-surface-var); }
+    footer a { color: var(--primary); font-weight: 600; }
   </style>
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-blob one"></div>
-    <div class="ambient-blob two"></div>
-  </div>
+  <!-- Общий SVG-символ нового логотипа H (используется везде: шапка, Windows, Android) -->
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#C69AF5"/>
+        <stop offset="50%" stop-color="#C5A3F3"/>
+        <stop offset="100%" stop-color="#B892EE"/>
+      </linearGradient>
+      <radialGradient id="hc1" cx="24" cy="78" r="36" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#CFF7F8"/>
+        <stop offset="100%" stop-color="#CFF7F8" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="hc2" cx="76" cy="22" r="36" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#CFF7F8"/>
+        <stop offset="100%" stop-color="#CFF7F8" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="hh">
+        <path d="M26,22H41V30H33.5V38H41V46H33.5V53.5H41V61.5H33.5V77.5H26Z M41,46H59V53.5H41Z M66.5,22H74V77.5H59V69.5H66.5V61.5H59V53.5H66.5V46H59V38H66.5Z"/>
+      </clipPath>
+    </defs>
+    <symbol id="heli-logo" viewBox="0 0 100 100">
+      <g clip-path="url(#hh)">
+        <rect width="100" height="100" fill="url(#hg)"/>
+        <rect width="100" height="100" fill="url(#hc1)"/>
+        <rect width="100" height="100" fill="url(#hc2)"/>
+      </g>
+    </symbol>
+  </svg>
 
-  <!-- TOP APP BAR -->
+  <div class="ambient" aria-hidden="true"><div class="blob a"></div><div class="blob b"></div></div>
+
   <header>
-    <div class="nav-wrap">
+    <div class="nav">
       <div class="brand">
-        <div class="brand-badge">
-          <img src="icons/helinstaller.png" alt="Helinstaller"
-               onerror="this.outerHTML='<svg width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;><defs><linearGradient id=&quot;hGrad&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;1&quot;><stop offset=&quot;0%&quot; stop-color=&quot;#C4A5FF&quot;/><stop offset=&quot;100%&quot; stop-color=&quot;#CFF8F8&quot;/></linearGradient></defs><path d=&quot;M5 4h3v4H6.5v3H8v2H6.5v3H8v4H5V4zm11 0h3v16h-3v-4h1.5v-3H16v-2h1.5V8H16V4zM9 10h6v4H9v-4z&quot; fill=&quot;url(#hGrad)&quot;/></svg>'">
-        </div>
+        <div class="brand-tile"><svg><use href="#heli-logo"/></svg></div>
         <span>Helinstaller</span>
       </div>
-
       <div class="nav-actions">
         <button class="icon-btn" id="theme-toggle" type="button" title="Сменить тему" aria-label="Сменить тему">
-          <svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
-          </svg>
+          <svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"></svg>
         </button>
-
-        <a href="https://github.com/helitop/Helinstaller" target="_blank" rel="noopener" class="btn-github" id="header-repo-link">
+        <a href="https://github.com/helitop/Helinstaller" target="_blank" rel="noopener" class="btn-gh" id="repo-link">
           <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
           <span>GitHub</span>
         </a>
@@ -903,51 +422,37 @@
   </header>
 
   <main>
-    <!-- HERO -->
     <section class="hero">
-      <div class="hero-pill">
-        <span class="dot"></span>
-        <span id="hero-version-tag">Helinstaller 2.0 • Проверка релизов...</span>
-      </div>
+      <div class="hero-pill"><span class="dot"></span><span id="hero-tag">Helinstaller 2.0 • Проверка релизов...</span></div>
       <h1><span>Один хаб. Без лишнего шума.</span></h1>
-      <p class="hero-sub" id="hero-subtitle">
-        Центр настройки Windows на Uno Platform + WinUI 3 и системный комбайн для Android в едином Material Design 3.
-      </p>
+      <p class="hero-sub" id="hero-sub">Центр настройки Windows на Uno Platform + WinUI 3 и системный комбайн для Android в едином Material Design 3.</p>
 
-      <div class="platform-switch" role="tablist" aria-label="Выбор платформы">
-        <div class="platform-glider" id="platform-glider"></div>
-        <button class="platform-btn active" id="plat-win" type="button" onclick="selectPlatform('windows')">
+      <div class="plat-switch" role="tablist">
+        <div class="plat-glider" id="plat-glider"></div>
+        <button class="plat-btn active" id="plat-win" type="button" onclick="selectPlatform('windows')">
           <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.901-1.801"/></svg>
           <span>Windows</span>
         </button>
-        <button class="platform-btn" id="plat-and" type="button" onclick="selectPlatform('android')">
-          <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4102 13.8533 8.081 12 8.081c-1.8534 0-3.5903.3292-5.1368.8687L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
+        <button class="plat-btn" id="plat-and" type="button" onclick="selectPlatform('android')">
+          <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.551 0-.999-.449-.999-1s.448-.999.999-.999 1 .448 1 .999-.449 1-1 1m-11.046 0c-.551 0-.999-.449-.999-1s.448-.999.999-.999 1 .448 1 .999-.449 1-1 1m11.404-6.02l1.998-3.459a.416.416 0 10-.72-.416l-2.022 3.503C15.59 8.41 13.853 8.081 12 8.081s-3.59.329-5.137.869L4.841 5.447a.416.416 0 10-.72.415l1.997 3.459C2.689 11.187.343 14.659 0 18.761h24c-.343-4.102-2.689-7.574-6.119-9.44"/></svg>
           <span>Android</span>
         </button>
       </div>
     </section>
 
-    <div class="main-wrap">
-
-      <!-- ============================================== -->
-      <!-- WINDOWS 2.0.0 (MD3 / UNO + WINUI 3)            -->
-      <!-- ============================================== -->
-      <section class="platform-panel active" id="panel-windows">
-        <div class="md3-sheet">
-          <div class="sheet-head">
-            <div class="sheet-brand">
-              <div class="app-icon-box">
-                <img src="icons/windows/Helinstaller.svg" alt="Helinstaller Windows"
-                     onerror="this.src='icons/helinstaller.png'">
+    <div class="wrap">
+      <!-- WINDOWS -->
+      <section class="panel active" id="panel-windows">
+        <div class="sheet">
+          <div class="sheet-brand">
+            <div class="icon-box"><svg><use href="#heli-logo"/></svg></div>
+            <div>
+              <div class="badges">
+                <span class="chip">Windows 10 / 11 · x64</span>
+                <span class="chip t">Material 3</span>
+                <span class="chip n" id="win-chip">v2.0.0</span>
               </div>
-              <div>
-                <div class="badge-row">
-                  <span class="chip">Windows 10 / 11 · x64</span>
-                  <span class="chip teal">Material 3</span>
-                  <span class="chip neutral" id="win-version-chip">v2.0.0</span>
-                </div>
-                <h2 class="sheet-title">Helinstaller 2.0</h2>
-              </div>
+              <h2 class="sheet-title">Helinstaller 2.0</h2>
             </div>
           </div>
 
@@ -955,189 +460,132 @@
             Полный переезд на <strong>Uno Platform + WinUI 3</strong> и .NET 10. Персонализация Windows в стиле Material You, Win2D Sunburst-сканер дисков, прямая установка Office 2024, Ventoy + OOBE и тихие обновления через Velopack.
           </p>
 
-          <!-- Интерактивное превью пресетов персонализации прямо на сайте -->
           <div class="palette-strip">
             <div class="palette-meta">
               <strong>Попробуй палитры прямо здесь</strong>
-              <span id="active-accent-label">Лаванда (Helinstaller) — фирменный градиент</span>
+              <span id="accent-label">Лаванда (Helinstaller) — фирменный градиент</span>
             </div>
-            <div class="swatch-row" role="group" aria-label="Пресеты цвета">
-              <button class="swatch active" type="button" data-accent="lavender" data-label="Лаванда (Helinstaller) — фирменный градиент" title="Лаванда" onclick="setAccent(this)">
-                <span class="swatch-inner" style="background: conic-gradient(#CFA8FF 0 180deg, #8B3DB8 180deg 270deg, #CFF8F8 270deg 360deg);"></span>
-              </button>
-              <button class="swatch" type="button" data-accent="pitch" data-label="Pitch Black — угольно-чёрный OLED + лаванда" title="Pitch Black" onclick="setAccent(this)">
-                <span class="swatch-inner" style="background: conic-gradient(#E0C3FF 0 180deg, #0D0D11 180deg 270deg, #27272A 270deg 360deg);"></span>
-              </button>
-              <button class="swatch" type="button" data-accent="neon" data-label="Неон + Маджента — Duo-tone контраст" title="Неон + Маджента" onclick="setAccent(this)">
-                <span class="swatch-inner" style="background: conic-gradient(#67E8F9 0 180deg, #A21CAF 180deg 270deg, #4A044E 270deg 360deg);"></span>
-              </button>
-              <button class="swatch" type="button" data-accent="emerald" data-label="Изумруд — чистый хвойно-зелёный акцент" title="Изумруд" onclick="setAccent(this)">
-                <span class="swatch-inner" style="background: conic-gradient(#6EE7B7 0 180deg, #10B981 180deg 270deg, #065F46 270deg 360deg);"></span>
-              </button>
-              <button class="swatch" type="button" data-accent="pastel" data-label="Мягкая пастель — розово-сиреневая схема" title="Мягкая пастель" onclick="setAccent(this)">
-                <span class="swatch-inner" style="background: conic-gradient(#F5A9B8 0 180deg, #C46D88 180deg 270deg, #5C3042 270deg 360deg);"></span>
-              </button>
+            <div class="swatches">
+              <button class="swatch active" type="button" data-accent="lavender" data-label="Лаванда (Helinstaller) — фирменный градиент" title="Лаванда" onclick="setAccent(this)"><span style="background:conic-gradient(#CFA8FF 0 180deg,#8B3DB8 180deg 270deg,#CFF8F8 270deg)"></span></button>
+              <button class="swatch" type="button" data-accent="pitch" data-label="Pitch Black — угольно-чёрный OLED + лаванда" title="Pitch Black" onclick="setAccent(this)"><span style="background:conic-gradient(#E0C3FF 0 180deg,#0D0D11 180deg 270deg,#27272A 270deg)"></span></button>
+              <button class="swatch" type="button" data-accent="neon" data-label="Неон + Маджента — Duo-tone контраст" title="Неон + Маджента" onclick="setAccent(this)"><span style="background:conic-gradient(#67E8F9 0 180deg,#A21CAF 180deg 270deg,#4A044E 270deg)"></span></button>
+              <button class="swatch" type="button" data-accent="emerald" data-label="Изумруд — чистый хвойно-зелёный акцент" title="Изумруд" onclick="setAccent(this)"><span style="background:conic-gradient(#6EE7B7 0 180deg,#10B981 180deg 270deg,#065F46 270deg)"></span></button>
+              <button class="swatch" type="button" data-accent="pastel" data-label="Мягкая пастель — розово-сиреневая схема" title="Мягкая пастель" onclick="setAccent(this)"><span style="background:conic-gradient(#F5A9B8 0 180deg,#C46D88 180deg 270deg,#5C3042 270deg)"></span></button>
             </div>
           </div>
 
-          <!-- Внутренние вкладки -->
-          <div class="inner-tabs-wrap">
-            <div class="inner-tabs" data-scope="win">
-              <div class="inner-glider" id="win-inner-glider"></div>
-              <button class="inner-tab-btn active" type="button" onclick="selectInnerTab('win', 'overview', this)">Возможности 2.0</button>
-              <button class="inner-tab-btn" type="button" onclick="selectInnerTab('win', 'resources', this)">Технологии и источники</button>
+          <!-- КАРУСЕЛЬ СКРИНШОТОВ (ТОЛЬКО WINDOWS) -->
+          <div class="carousel" id="car-win">
+            <div class="car-head">
+              <div>
+                <h3>Скриншоты Windows 2.0</h3>
+                <span>Клик по кадру — открыть на весь экран</span>
+              </div>
+              <div class="car-btns">
+                <button class="car-btn" type="button" data-dir="-1" aria-label="Назад"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+                <button class="car-btn" type="button" data-dir="1" aria-label="Вперёд"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg></button>
+              </div>
+            </div>
+            <div class="car-track">
+              <figure class="slide" data-title="Главная и хаб" data-desc="Мониторинг ПК, обои и переходы Hub &amp; Spoke с водяным преломлением">
+                <div class="shot-media">
+                  <img src="screenshots/windows/home.png" alt="Главная Helinstaller 2.0" loading="lazy">
+                  <div class="shot-ph"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg><span>Добавь скриншот</span><code>screenshots/windows/home.png</code></div>
+                </div>
+                <figcaption class="shot-cap"><strong>Главная и хаб</strong><span>Мониторинг ПК, обои и переходы Hub &amp; Spoke</span></figcaption>
+              </figure>
+              <figure class="slide" data-title="Персонализация Material You" data-desc="8-слотовые палитры Windows, Duo-tone, палитры из обоев и живое превью">
+                <div class="shot-media">
+                  <img src="screenshots/windows/personalization.png" alt="Персонализация Windows" loading="lazy">
+                  <div class="shot-ph"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8z"/></svg><span>Добавь скриншот</span><code>screenshots/windows/personalization.png</code></div>
+                </div>
+                <figcaption class="shot-cap"><strong>Персонализация Material You</strong><span>8-слотовые палитры, Duo-tone и живое превью</span></figcaption>
+              </figure>
+              <figure class="slide" data-title="Анализатор дисков (Sunburst)" data-desc="Интерактивная круговая карта занятости памяти на Win2D (120–144 FPS)">
+                <div class="shot-media">
+                  <img src="screenshots/windows/scanner.png" alt="Анализатор дисков" loading="lazy">
+                  <div class="shot-ph"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 14a4 4 0 1 1 4-4 4 4 0 0 1-4 4z"/></svg><span>Добавь скриншот</span><code>screenshots/windows/scanner.png</code></div>
+                </div>
+                <figcaption class="shot-cap"><strong>Анализатор дисков (Sunburst)</strong><span>Круговая карта на Win2D, категории и тяжёлые файлы</span></figcaption>
+              </figure>
+              <figure class="slide" data-title="Каталог и Office 2024" data-desc="WinGet, MS Store, GitHub-релизы и прямая установка Office 2024 с CDN">
+                <div class="shot-media">
+                  <img src="screenshots/windows/apps.png" alt="Каталог приложений" loading="lazy">
+                  <div class="shot-ph"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg><span>Добавь скриншот</span><code>screenshots/windows/apps.png</code></div>
+                </div>
+                <figcaption class="shot-cap"><strong>Каталог и Office 2024</strong><span>WinGet, MS Store и прямая установка Office с CDN</span></figcaption>
+              </figure>
+              <figure class="slide" data-title="Ventoy + OOBE" data-desc="Загрузочная флешка .iso/.img (exFAT) и конфигуратор autounattend.xml">
+                <div class="shot-media">
+                  <img src="screenshots/windows/ventoy.png" alt="Ventoy и OOBE" loading="lazy">
+                  <div class="shot-ph"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 7v4h1v2h-3V5h2l-3-4-3 4h2v8H8v-2.07c.7-.37 1.2-1.08 1.2-1.93a2 2 0 1 0-4 0c0 .85.5 1.56 1.2 1.93V13c0 1.11.89 2 2 2h3v3.05A2.002 2.002 0 0 0 12 22a2 2 0 0 0 .99-3.95V15h3a2 2 0 0 0 2-2v-2h1V7h-4z"/></svg><span>Добавь скриншот</span><code>screenshots/windows/ventoy.png</code></div>
+                </div>
+                <figcaption class="shot-cap"><strong>Ventoy + OOBE</strong><span>Загрузочная флешка exFAT и autounattend.xml</span></figcaption>
+              </figure>
+            </div>
+            <div class="car-dots"></div>
+          </div>
+
+          <div class="inner-tabs" data-scope="win">
+            <div class="inner-glider" id="win-inner-glider"></div>
+            <button class="inner-tab active" type="button" onclick="selectInnerTab('win','overview',this)">Возможности 2.0</button>
+            <button class="inner-tab" type="button" onclick="selectInnerTab('win','resources',this)">Технологии и источники</button>
+          </div>
+
+          <div class="pane active" id="win-pane-overview">
+            <div class="grid">
+              <div class="f-card"><div class="f-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8z"/></svg></div><div><h3>Персонализация Material You</h3><p>8-слотовые палитры Windows, Duo-tone, автогенерация из обоев, живое превью и откат из бэкапа.</p></div></div>
+              <div class="f-card"><div class="f-ico t"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 14a4 4 0 1 1 4-4 4 4 0 0 1-4 4z"/></svg></div><div><h3>Анализатор дисков (Sunburst)</h3><p>Круговая карта памяти на Win2D (120–144 FPS), зум по клику, категории и удаление в Корзину.</p></div></div>
+              <div class="f-card"><div class="f-ico alt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-6-2a2 2 0 0 1 2 2h-4a2 2 0 0 1 2-2z"/></svg></div><div><h3>WinGet, Store &amp; Office 2024</h3><p>Очередь с прогрессом в таскбаре, распаковка .zip с GitHub и прямая установка Office 2024 / Visio с CDN.</p></div></div>
+              <div class="f-card"><div class="f-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></div><div><h3>Твики, Anti-Yandex &amp; MAS</h3><p>Проводник, панель задач, Alt+Tab, UAC/Firewall, WinRAR, очистка промо-политик и памятка по MAS.</p></div></div>
+              <div class="f-card"><div class="f-ico t"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 7v4h1v2h-3V5h2l-3-4-3 4h2v8H8v-2.07c.7-.37 1.2-1.08 1.2-1.93a2 2 0 1 0-4 0c0 .85.5 1.56 1.2 1.93V13c0 1.11.89 2 2 2h3v3.05A2.002 2.002 0 0 0 12 22a2 2 0 0 0 .99-3.95V15h3a2 2 0 0 0 2-2v-2h1V7h-4z"/></svg></div><div><h3>Ventoy + OOBE-конфигуратор</h3><p>.iso/.img, exFAT (&gt;4 ГБ), перехват из Загрузок и autounattend.xml с автоустановкой Helinstaller.</p></div></div>
+              <div class="f-card"><div class="f-ico alt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93A8.01 8.01 0 0 1 4.07 13H6v2a2 2 0 0 0 2 2v1.93zm6.9-2.54A2 2 0 0 0 16 16h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.41a8 8 0 0 1 2.9 12.8z"/></svg></div><div><h3>MTProto-прокси Telegram</h3><p>Fake-TLS handshake с пингом, потоковая выдача живых прокси, поиск и копирование всех ссылок.</p></div></div>
             </div>
           </div>
 
-          <!-- Windows: Обзор -->
-          <div class="tab-pane active" id="win-pane-overview">
-            <div class="cards-grid">
-              <div class="feature-card">
-                <div class="feature-icon">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
-                </div>
-                <div class="feature-body">
-                  <h3>Персонализация Material You</h3>
-                  <p>8-слотовые палитры Windows, Duo-tone (раздельный цвет кнопок, активных и неактивных окон), автогенерация из обоев, живое превью и бэкап с откатом.</p>
-                </div>
-              </div>
-
-              <div class="feature-card">
-                <div class="feature-icon teal">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 4a6 6 0 0 1 5.91 5H14.8a3 3 0 0 0-2.8-2zm0 12a6 6 0 0 1-5.91-5h3.11a3 3 0 0 0 2.8 2zm0-4.5A1.5 1.5 0 1 1 13.5 12 1.5 1.5 0 0 1 12 13.5z"/></svg>
-                </div>
-                <div class="feature-body">
-                  <h3>Анализатор дисков (Sunburst)</h3>
-                  <p>Интерактивная круговая карта занятости памяти на Win2D (120–144 FPS), мгновенный зум по клику, категории и безопасное удаление тяжёлых файлов в Корзину.</p>
-                </div>
-              </div>
-
-              <div class="feature-card">
-                <div class="feature-icon alt">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-6-2a2 2 0 0 1 2 2h-4a2 2 0 0 1 2-2zm6 16H6V8h2v2a1 1 0 0 0 2 0V8h4v2a1 1 0 0 0 2 0V8h2z"/></svg>
-                </div>
-                <div class="feature-body">
-                  <h3>WinGet, Store & Office 2024</h3>
-                  <p>Каталог, поиск и обновление ПО в очереди с прогрессом в таскбаре. Распаковка .zip из GitHub и прямая установка Office 2024 / Visio с CDN Microsoft.</p>
-                </div>
-              </div>
-
-              <div class="feature-card">
-                <div class="feature-icon">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
-                </div>
-                <div class="feature-body">
-                  <h3>Твики, Anti-Yandex & MAS</h3>
-                  <p>Проводник, панель задач, Alt+Tab, UAC/Firewall, активация WinRAR, очистка промо-политик и честная памятка по открытому методу MAS.</p>
-                </div>
-              </div>
-
-              <div class="feature-card">
-                <div class="feature-icon teal">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 7v4h1v2h-3V5h2l-3-4-3 4h2v8H8v-2.07c.7-.37 1.2-1.08 1.2-1.93a2 2 0 1 0-4 0c0 .85.5 1.56 1.2 1.93V13c0 1.11.89 2 2 2h3v3.05A2.002 2.002 0 0 0 12 22a2 2 0 0 0 .99-3.95V15h3a2 2 0 0 0 2-2v-2h1V7h-4z"/></svg>
-                </div>
-                <div class="feature-body">
-                  <h3>Ventoy + OOBE-конфигуратор</h3>
-                  <p>Автозагрузка Ventoy, .iso/.img, exFAT (&gt;4 ГБ), перехват образов из Загрузок и офлайн-генератор autounattend.xml с автоустановкой Helinstaller.</p>
-                </div>
-              </div>
-
-              <div class="feature-card">
-                <div class="feature-icon alt">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93A8.01 8.01 0 0 1 4.07 13H6v2a2 2 0 0 0 2 2v1.93zm6.9-2.54A2 2 0 0 0 16 16h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.41a8 8 0 0 1 2.9 12.8z"/></svg>
-                </div>
-                <div class="feature-body">
-                  <h3>MTProto-прокси Telegram</h3>
-                  <p>Реальный Fake-TLS handshake с замером пинга, потоковое появление рабочих серверов, фильтр быстрых (&lt;250 мс), поиск и копирование всех ссылок.</p>
-                </div>
-              </div>
+          <div class="pane" id="win-pane-resources">
+            <div class="grid">
+              <a href="https://github.com/microsoft/winget-pkgs" target="_blank" rel="noopener" class="r-card"><div class="r-head"><h3>Microsoft WinGet</h3><span class="r-tag">Пакеты</span></div><p>Официальный репозиторий для тихой установки и обновления ПО.</p></a>
+              <a href="https://www.ventoy.net/" target="_blank" rel="noopener" class="r-card"><div class="r-head"><h3>Ventoy MultiBoot</h3><span class="r-tag">USB</span></div><p>Мультизагрузочный загрузчик с поддержкой .iso/.img и ventoy.json.</p></a>
+              <a href="https://schneegans.de/windows/unattend-generator/" target="_blank" rel="noopener" class="r-card"><div class="r-head"><h3>Unattend Generator</h3><span class="r-tag">OOBE XML</span></div><p>Офлайн-генерация autounattend.xml: обходы, твики и деблоатер.</p></a>
+              <a href="https://massgrave.dev/" target="_blank" rel="noopener" class="r-card"><div class="r-head"><h3>Massgrave (MAS)</h3><span class="r-tag">Справка</span></div><p>Открытый проект HWID / Ohook активации Windows и Office.</p></a>
+              <a href="https://platform.uno/" target="_blank" rel="noopener" class="r-card"><div class="r-head"><h3>Uno Platform + Win2D</h3><span class="r-tag">UI / GPU</span></div><p>Интерфейс MD3, водяные рипплы с авто-деградацией и Sunburst-график.</p></a>
+              <a href="https://velopack.io/" target="_blank" rel="noopener" class="r-card"><div class="r-head"><h3>Velopack</h3><span class="r-tag">Апдейты</span></div><p>Установка в профиль пользователя и тихие дельта-обновления.</p></a>
             </div>
           </div>
 
-          <!-- Windows: Источники -->
-          <div class="tab-pane" id="win-pane-resources">
-            <div class="cards-grid">
-              <a href="https://github.com/microsoft/winget-pkgs" target="_blank" rel="noopener" class="resource-card">
-                <div class="resource-head"><h3>Microsoft WinGet</h3><span class="resource-tag">Пакеты</span></div>
-                <p>Официальный менеджер пакетов Microsoft для тихой установки и обновления программ.</p>
-              </a>
-              <a href="https://www.ventoy.net/" target="_blank" rel="noopener" class="resource-card">
-                <div class="resource-head"><h3>Ventoy MultiBoot</h3><span class="resource-tag">USB</span></div>
-                <p>Мультизагрузочный загрузчик с поддержкой .iso/.img и автоустановки через ventoy.json.</p>
-              </a>
-              <a href="https://schneegans.de/windows/unattend-generator/" target="_blank" rel="noopener" class="resource-card">
-                <div class="resource-head"><h3>Unattend Generator</h3><span class="resource-tag">OOBE XML</span></div>
-                <p>Офлайн-библиотека генерации autounattend.xml: обход требований, твики и деблоатер.</p>
-              </a>
-              <a href="https://massgrave.dev/" target="_blank" rel="noopener" class="resource-card">
-                <div class="resource-head"><h3>Massgrave (MAS)</h3><span class="resource-tag">Справка</span></div>
-                <p>Открытый проект HWID / Ohook активации Windows и Office. В Helinstaller открывается как памятка.</p>
-              </a>
-              <a href="https://platform.uno/" target="_blank" rel="noopener" class="resource-card">
-                <div class="resource-head"><h3>Uno Platform + Win2D</h3><span class="resource-tag">UI / GPU</span></div>
-                <p>Каркас интерфейса Material Design 3, водяные рипплы с авто-деградацией и Sunburst-график.</p>
-              </a>
-              <a href="https://velopack.io/" target="_blank" rel="noopener" class="resource-card">
-                <div class="resource-head"><h3>Velopack</h3><span class="resource-tag">Апдейты</span></div>
-                <p>Быстрая установка в профиль пользователя и тихие дельта-обновления прямо из Настроек.</p>
-              </a>
-            </div>
-          </div>
-
-          <div class="cta-row">
-            <a href="https://github.com/helitop/Helinstaller/releases/latest" target="_blank" rel="noopener" class="btn-filled" id="win-download-btn">
+          <div class="cta">
+            <a href="https://github.com/helitop/Helinstaller/releases/latest" target="_blank" rel="noopener" class="btn-filled" id="win-dl">
               <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
-              <span id="win-download-text">Скачать для Windows (.exe)</span>
+              <span id="win-dl-txt">Скачать для Windows (.exe)</span>
             </a>
-            <a href="https://github.com/helitop/Helinstaller/releases" target="_blank" rel="noopener" class="btn-tonal">
-              Все релизы
-            </a>
+            <a href="https://github.com/helitop/Helinstaller/releases" target="_blank" rel="noopener" class="btn-tonal">Все релизы</a>
           </div>
 
-          <!-- QR-блок для быстрого перехода на Android APK -->
-          <div class="qr-banner" id="qr-banner">
-            <div class="qr-meta">
-              <strong id="qr-title">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14z"/></svg>
-                Helinstaller Mobile (Android)
-              </strong>
+          <div class="qr">
+            <div>
+              <strong id="qr-title"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14z"/></svg> Helinstaller Mobile (Android)</strong>
               <span id="qr-desc">Наведи камеру смартфона, чтобы скачать актуальный APK</span>
             </div>
-            <div class="qr-box" id="qr-box">
-              <img id="qr-image" src="" alt="QR Android APK">
-            </div>
+            <div class="qr-box"><img id="qr-img" src="" alt="QR Android APK"></div>
           </div>
 
-          <div class="stack-row">
-            <span class="stack-chip">.NET 10</span>
-            <span class="stack-chip">Uno Platform</span>
-            <span class="stack-chip">WinUI 3</span>
-            <span class="stack-chip">Win2D</span>
-            <span class="stack-chip">Material Design 3</span>
-            <span class="stack-chip">Velopack</span>
-          </div>
+          <div class="stack"><span>.NET 10</span><span>Uno Platform</span><span>WinUI 3</span><span>Win2D</span><span>Material Design 3</span><span>Velopack</span></div>
         </div>
       </section>
 
-      <!-- ============================================== -->
-      <!-- ANDROID (MD3)                                  -->
-      <!-- ============================================== -->
-      <section class="platform-panel" id="panel-android">
-        <div class="md3-sheet">
-          <div class="sheet-head">
-            <div class="sheet-brand">
-              <div class="app-icon-box">
-                <img src="icons/android/Helinstaller.svg" alt="Helinstaller Android"
-                     onerror="this.src='icons/helinstaller.png'">
+      <!-- ANDROID (БЕЗ КАРУСЕЛИ) -->
+      <section class="panel" id="panel-android">
+        <div class="sheet">
+          <div class="sheet-brand">
+            <div class="icon-box"><svg><use href="#heli-logo"/></svg></div>
+            <div>
+              <div class="badges">
+                <span class="chip">Android 13+</span>
+                <span class="chip t">Material 3</span>
+                <span class="chip n" id="and-chip">Mobile</span>
               </div>
-              <div>
-                <div class="badge-row">
-                  <span class="chip">Android 13+</span>
-                  <span class="chip teal">Material 3</span>
-                  <span class="chip neutral" id="and-version-chip">Mobile</span>
-                </div>
-                <h2 class="sheet-title">Helinstaller Mobile</h2>
-              </div>
+              <h2 class="sheet-title">Helinstaller Mobile</h2>
             </div>
           </div>
 
@@ -1145,102 +593,41 @@
             Системный комбайн без root-прав на базе <strong>Shizuku</strong>. Полноценная компиляция ART, тихий инсталлер Split APK, деблоатер и каталог проверенных модификаций.
           </p>
 
-          <!-- Внутренние вкладки -->
-          <div class="inner-tabs-wrap">
-            <div class="inner-tabs" data-scope="and">
-              <div class="inner-glider" id="and-inner-glider"></div>
-              <button class="inner-tab-btn active" type="button" onclick="selectInnerTab('and', 'overview', this)">Возможности</button>
-              <button class="inner-tab-btn" type="button" onclick="selectInnerTab('and', 'resources', this)">Источники и API</button>
+          <div class="inner-tabs" data-scope="and">
+            <div class="inner-glider" id="and-inner-glider"></div>
+            <button class="inner-tab active" type="button" onclick="selectInnerTab('and','overview',this)">Возможности</button>
+            <button class="inner-tab" type="button" onclick="selectInnerTab('and','resources',this)">Источники и API</button>
+          </div>
+
+          <div class="pane active" id="and-pane-overview">
+            <div class="grid">
+              <div class="f-card"><div class="f-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg></div><div><h3>Системные твики Shizuku</h3><p>Принудительные 120 Гц, регулировка DPI, скорость анимаций 0.25x–1.5x и глубокая AOT-компиляция (ART).</p></div></div>
+              <div class="f-card"><div class="f-ico alt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 9v10H8V9h8m-1.5-6h-5l-1 1H5v2h14V4h-3.5l-1-1zM18 7H6v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7z"/></svg></div><div><h3>Умный Debloater &amp; Заморозка</h3><p>Безопасное удаление предустановленного мусора Xiaomi, Samsung, Huawei и сервисов Google.</p></div></div>
+              <div class="f-card"><div class="f-ico t"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg></div><div><h3>Каталог форков &amp; TDLib</h3><p>Прямая загрузка ReVanced, AyuGram, Seal и RiMusic с тихой установкой Split APK.</p></div></div>
+              <div class="f-card"><div class="f-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></div><div><h3>MTProto Fake-TLS &amp; Private DNS</h3><p>Встроенный чекер рабочих прокси Telegram с пингом и быстрые пресеты Private DNS (GeoHide / Xbox DNS).</p></div></div>
             </div>
           </div>
 
-          <!-- Android: Обзор -->
-          <div class="tab-pane active" id="and-pane-overview">
-            <div class="cards-grid">
-              <div class="feature-card">
-                <div class="feature-icon">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
-                </div>
-                <div class="feature-body">
-                  <h3>Системные твики Shizuku</h3>
-                  <p>Принудительные 120 Гц, регулировка DPI, скорость анимаций 0.25x–1.5x и глубокая AOT-компиляция приложений (ART).</p>
-                </div>
-              </div>
-
-              <div class="feature-card">
-                <div class="feature-icon alt">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 9v10H8V9h8m-1.5-6h-5l-1 1H5v2h14V4h-3.5l-1-1zM18 7H6v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7z"/></svg>
-                </div>
-                <div class="feature-body">
-                  <h3>Умный Debloater & Заморозка</h3>
-                  <p>Безопасное удаление предустановленного мусора и следящих модулей Xiaomi, Samsung, Huawei и сервисов Google.</p>
-                </div>
-              </div>
-
-              <div class="feature-card">
-                <div class="feature-icon teal">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4H4v4zm6-10v4h4V4h-4zm-6 4h4V4H4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
-                </div>
-                <div class="feature-body">
-                  <h3>Каталог форков & TDLib</h3>
-                  <p>Прямая загрузка ReVanced, AyuGram, Seal и RiMusic без ограничений скорости с тихой установкой Split APK.</p>
-                </div>
-              </div>
-
-              <div class="feature-card">
-                <div class="feature-icon">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
-                </div>
-                <div class="feature-body">
-                  <h3>MTProto Fake-TLS & Private DNS</h3>
-                  <p>Встроенный чекер рабочих прокси Telegram с пингом и быстрые пресеты Private DNS (GeoHide / Xbox DNS).</p>
-                </div>
-              </div>
+          <div class="pane" id="and-pane-resources">
+            <div class="grid">
+              <a href="https://shizuku.rikka.app/" target="_blank" rel="noopener" class="r-card"><div class="r-head"><h3>Shizuku API</h3><span class="r-tag">ADB Bridge</span></div><p>Привилегированные системные вызовы на уровне ADB без Root.</p></a>
+              <a href="https://revanced.app/" target="_blank" rel="noopener" class="r-card"><div class="r-head"><h3>ReVanced Team</h3><span class="r-tag">Patcher</span></div><p>Открытые патчи для отключения рекламы и фонового воспроизведения.</p></a>
+              <a href="https://core.telegram.org/tdlib" target="_blank" rel="noopener" class="r-card"><div class="r-head"><h3>Telegram TDLib</h3><span class="r-tag">CDN Sync</span></div><p>Быстрая загрузка клиентов напрямую через библиотеку Telegram.</p></a>
+              <a href="https://github.com/0x192/universal-android-debloater" target="_blank" rel="noopener" class="r-card"><div class="r-head"><h3>UAD Community Lists</h3><span class="r-tag">Debloat</span></div><p>Проверенные сообществом списки безопасного удаления телеметрии.</p></a>
             </div>
           </div>
 
-          <!-- Android: Источники -->
-          <div class="tab-pane" id="and-pane-resources">
-            <div class="cards-grid">
-              <a href="https://shizuku.rikka.app/" target="_blank" rel="noopener" class="resource-card">
-                <div class="resource-head"><h3>Shizuku API</h3><span class="resource-tag">ADB Bridge</span></div>
-                <p>Выполнение привилегированных системных вызовов на уровне ADB без Root-доступа.</p>
-              </a>
-              <a href="https://revanced.app/" target="_blank" rel="noopener" class="resource-card">
-                <div class="resource-head"><h3>ReVanced Team</h3><span class="resource-tag">Patcher</span></div>
-                <p>Открытые патчи для отключения рекламы, спонсор-блока и фонового воспроизведения.</p>
-              </a>
-              <a href="https://core.telegram.org/tdlib" target="_blank" rel="noopener" class="resource-card">
-                <div class="resource-head"><h3>Telegram TDLib</h3><span class="resource-tag">CDN Sync</span></div>
-                <p>Быстрая загрузка клиентов и пакетов напрямую через официальную библиотеку Telegram.</p>
-              </a>
-              <a href="https://github.com/0x192/universal-android-debloater" target="_blank" rel="noopener" class="resource-card">
-                <div class="resource-head"><h3>UAD Community Lists</h3><span class="resource-tag">Debloat</span></div>
-                <p>Проверенные сообществом списки безопасного удаления вендорного софта и телеметрии.</p>
-              </a>
-            </div>
-          </div>
-
-          <div class="cta-row">
-            <a href="https://github.com/helitop/Helinstaller-Mobile/releases/latest" target="_blank" rel="noopener" class="btn-filled" id="and-download-btn">
+          <div class="cta">
+            <a href="https://github.com/helitop/Helinstaller-Mobile/releases/latest" target="_blank" rel="noopener" class="btn-filled" id="and-dl">
               <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
-              <span id="and-download-text">Скачать для Android (.apk)</span>
+              <span id="and-dl-txt">Скачать для Android (.apk)</span>
             </a>
-            <a href="https://github.com/helitop/Helinstaller-Mobile/releases" target="_blank" rel="noopener" class="btn-tonal">
-              Все релизы
-            </a>
+            <a href="https://github.com/helitop/Helinstaller-Mobile/releases" target="_blank" rel="noopener" class="btn-tonal">Все релизы</a>
           </div>
 
-          <div class="stack-row">
-            <span class="stack-chip">Android 13+</span>
-            <span class="stack-chip">Shizuku</span>
-            <span class="stack-chip">Split APKs</span>
-            <span class="stack-chip">Material Design 3</span>
-            <span class="stack-chip">TDLib</span>
-          </div>
+          <div class="stack"><span>Android 13+</span><span>Shizuku</span><span>Split APKs</span><span>Material Design 3</span><span>TDLib</span></div>
         </div>
       </section>
-
     </div>
   </main>
 
@@ -1248,231 +635,247 @@
     <p>Helinstaller © 2026 · <a href="https://github.com/helitop" target="_blank" rel="noopener">Helitop</a> · Закрытый исходный код (Proprietary).</p>
   </footer>
 
+  <!-- LIGHTBOX (WINDOWS) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
+    <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Предыдущий"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+    <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Следующий"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg></button>
+    <div class="lb-inner">
+      <img class="lb-img" id="lb-img" src="" alt="">
+      <div class="lb-cap"><strong id="lb-title"></strong><span id="lb-desc"></span></div>
+    </div>
+  </div>
+
   <script>
     const WIN_REPO = "helitop/Helinstaller";
     const AND_REPO = "helitop/Helinstaller-Mobile";
-
-    const htmlEl = document.documentElement;
-    const heroVersionTag = document.getElementById('hero-version-tag');
-    const heroSubtitle = document.getElementById('hero-subtitle');
-    const headerRepoLink = document.getElementById('header-repo-link');
-
-    const platWinBtn = document.getElementById('plat-win');
-    const platAndBtn = document.getElementById('plat-and');
-    const platGlider = document.getElementById('platform-glider');
-    const panelWin = document.getElementById('panel-windows');
-    const panelAnd = document.getElementById('panel-android');
-
-    const winDownloadBtn = document.getElementById('win-download-btn');
-    const winDownloadText = document.getElementById('win-download-text');
-    const winVersionChip = document.getElementById('win-version-chip');
-
-    const andDownloadBtn = document.getElementById('and-download-btn');
-    const andDownloadText = document.getElementById('and-download-text');
-    const andVersionChip = document.getElementById('and-version-chip');
-
-    const qrImg = document.getElementById('qr-image');
-    const qrTitle = document.getElementById('qr-title');
-    const qrDesc = document.getElementById('qr-desc');
-    const qrBox = document.getElementById('qr-box');
+    const $ = id => document.getElementById(id);
+    const html = document.documentElement;
 
     let currentPlatform = 'windows';
-    let winReleaseBadge = 'Helinstaller Windows 2.0.0';
-    let andReleaseBadge = 'Helinstaller Mobile (Android)';
+    let winBadge = 'Helinstaller Windows 2.0.0';
+    let andBadge = 'Helinstaller Mobile (Android)';
 
-    function formatBytes(bytes) {
-      if (!bytes) return '';
-      const units = ['Б', 'КБ', 'МБ', 'ГБ'];
-      let i = 0, val = bytes;
-      while (val >= 1024 && i < units.length - 1) { val /= 1024; i++; }
-      return `${val.toFixed(1)} ${units[i]}`;
-    }
+    const formatBytes = b => {
+      if (!b) return '';
+      const u = ['Б','КБ','МБ','ГБ']; let i = 0, v = b;
+      while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
+      return `${v.toFixed(1)} ${u[i]}`;
+    };
 
-    function moveGlider(gliderEl, btnEl, containerEl) {
-      if (!gliderEl || !btnEl || !containerEl) return;
-      const offset = btnEl.offsetLeft - 5;
-      gliderEl.style.width = `${btnEl.offsetWidth}px`;
-      gliderEl.style.transform = `translateX(${Math.max(0, offset)}px)`;
+    function movePlatGlider() {
+      const btn = currentPlatform === 'windows' ? $('plat-win') : $('plat-and');
+      const g = $('plat-glider');
+      g.style.width = `${btn.offsetWidth}px`;
+      g.style.transform = `translateX(${Math.max(0, btn.offsetLeft - 5)}px)`;
     }
 
     function moveInnerGlider(scope) {
       const wrap = document.querySelector(`.inner-tabs[data-scope="${scope}"]`);
-      if (!wrap) return;
-      const active = wrap.querySelector('.inner-tab-btn.active');
-      const glider = document.getElementById(`${scope}-inner-glider`);
-      if (!active || !glider) return;
-      glider.style.width = `${active.offsetWidth}px`;
-      glider.style.transform = `translateX(${Math.max(0, active.offsetLeft - 4)}px)`;
+      const active = wrap?.querySelector('.inner-tab.active');
+      const g = $(`${scope}-inner-glider`);
+      if (!active || !g) return;
+      g.style.width = `${active.offsetWidth}px`;
+      g.style.transform = `translateX(${Math.max(0, active.offsetLeft - 4)}px)`;
     }
 
     function selectInnerTab(scope, pane, btn) {
-      const wrap = btn.closest('.inner-tabs');
-      wrap.querySelectorAll('.inner-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.closest('.inner-tabs').querySelectorAll('.inner-tab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       moveInnerGlider(scope);
-
-      document.getElementById(`${scope}-pane-overview`).classList.toggle('active', pane === 'overview');
-      document.getElementById(`${scope}-pane-resources`).classList.toggle('active', pane === 'resources');
+      $(`${scope}-pane-overview`).classList.toggle('active', pane === 'overview');
+      $(`${scope}-pane-resources`).classList.toggle('active', pane === 'resources');
     }
 
-    function selectPlatform(platform) {
-      currentPlatform = platform;
-      const isWin = platform === 'windows';
-
-      platWinBtn.classList.toggle('active', isWin);
-      platAndBtn.classList.toggle('active', !isWin);
-      panelWin.classList.toggle('active', isWin);
-      panelAnd.classList.toggle('active', !isWin);
-
-      moveGlider(platGlider, isWin ? platWinBtn : platAndBtn, document.querySelector('.platform-switch'));
+    function selectPlatform(p) {
+      currentPlatform = p;
+      const isWin = p === 'windows';
+      $('plat-win').classList.toggle('active', isWin);
+      $('plat-and').classList.toggle('active', !isWin);
+      $('panel-windows').classList.toggle('active', isWin);
+      $('panel-android').classList.toggle('active', !isWin);
+      movePlatGlider();
       setTimeout(() => moveInnerGlider(isWin ? 'win' : 'and'), 40);
-
-      if (isWin) {
-        heroVersionTag.textContent = winReleaseBadge;
-        heroSubtitle.textContent = "Центр настройки Windows на Uno Platform + WinUI 3: персонализация Material You, Sunburst-анализатор дисков, Office 2024 и Ventoy + OOBE.";
-        headerRepoLink.href = `https://github.com/${WIN_REPO}`;
-      } else {
-        heroVersionTag.textContent = andReleaseBadge;
-        heroSubtitle.textContent = "Системный комбайн для Android без root-прав: твики Shizuku, деблоатер, тихий инсталлер Split APK и MTProto-прокси.";
-        headerRepoLink.href = `https://github.com/${AND_REPO}`;
-      }
+      $('hero-tag').textContent = isWin ? winBadge : andBadge;
+      $('hero-sub').textContent = isWin
+        ? "Центр настройки Windows на Uno Platform + WinUI 3: персонализация Material You, Sunburst-анализатор дисков, Office 2024 и Ventoy + OOBE."
+        : "Системный комбайн для Android без root-прав: твики Shizuku, деблоатер, тихий инсталлер Split APK и MTProto-прокси.";
+      $('repo-link').href = `https://github.com/${isWin ? WIN_REPO : AND_REPO}`;
     }
 
     /* Тема Dark / Light */
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const themeIcon = document.getElementById('theme-icon');
-    const MOON_PATH = '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
-    const SUN_PATH = '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1v3m0 16v3M4.22 4.22l2.12 2.12m11.32 11.32 2.12 2.12M1 12h3m16 0h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>';
-
-    function applyColorScheme(scheme) {
-      htmlEl.setAttribute('data-color-scheme', scheme);
-      themeIcon.innerHTML = scheme === 'dark' ? SUN_PATH : MOON_PATH;
-      try { localStorage.setItem('heli_scheme', scheme); } catch {}
+    const MOON = '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
+    const SUN = '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1v3m0 16v3M4.22 4.22l2.12 2.12m11.32 11.32 2.12 2.12M1 12h3m16 0h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>';
+    function applyScheme(s) {
+      html.setAttribute('data-color-scheme', s);
+      $('theme-icon').innerHTML = s === 'dark' ? SUN : MOON;
+      try { localStorage.setItem('heli_scheme', s); } catch {}
     }
+    $('theme-toggle').addEventListener('click', () => applyScheme(html.getAttribute('data-color-scheme') === 'dark' ? 'light' : 'dark'));
 
-    themeToggleBtn.addEventListener('click', () => {
-      const next = htmlEl.getAttribute('data-color-scheme') === 'dark' ? 'light' : 'dark';
-      applyColorScheme(next);
-    });
-
-    /* Живые акценты (как на странице Персонализации в 2.0.0) */
+    /* Пресеты акцента */
     function setAccent(btn) {
-      const accent = btn.dataset.accent || 'lavender';
-      htmlEl.setAttribute('data-accent', accent);
+      html.setAttribute('data-accent', btn.dataset.accent || 'lavender');
       document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
       btn.classList.add('active');
-      document.getElementById('active-accent-label').textContent = btn.dataset.label || '';
-      try { localStorage.setItem('heli_accent', accent); } catch {}
+      $('accent-label').textContent = btn.dataset.label || '';
+      try { localStorage.setItem('heli_accent', btn.dataset.accent); } catch {}
     }
 
-    /* MD3 Ripple на главных кнопках */
+    /* Ripple */
     document.querySelectorAll('.btn-filled').forEach(btn => {
       btn.addEventListener('pointerdown', e => {
-        const rect = btn.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height) * 0.6;
-        const dot = document.createElement('span');
-        dot.className = 'ripple-dot';
-        dot.style.width = dot.style.height = `${size}px`;
-        dot.style.left = `${e.clientX - rect.left - size / 2}px`;
-        dot.style.top = `${e.clientY - rect.top - size / 2}px`;
-        btn.appendChild(dot);
-        setTimeout(() => dot.remove(), 580);
+        const r = btn.getBoundingClientRect(), sz = Math.max(r.width, r.height) * 0.6;
+        const d = document.createElement('span');
+        d.className = 'ripple';
+        d.style.cssText = `width:${sz}px;height:${sz}px;left:${e.clientX-r.left-sz/2}px;top:${e.clientY-r.top-sz/2}px`;
+        btn.appendChild(d);
+        setTimeout(() => d.remove(), 580);
       });
     });
 
-    /* Загрузка релизов с GitHub API */
-    async function fetchWinRelease() {
+    /* Карусель Windows + лайтбокс */
+    const car = $('car-win');
+    const track = car.querySelector('.car-track');
+    const slides = [...car.querySelectorAll('.slide')];
+    const dotsWrap = car.querySelector('.car-dots');
+    const [prevBtn, nextBtn] = car.querySelectorAll('.car-btn');
+    let lbItems = [], lbIdx = 0;
+
+    slides.forEach((s, i) => {
+      const img = s.querySelector('img');
+      const media = s.querySelector('.shot-media');
+      img.addEventListener('error', () => media.classList.add('missing'));
+      if (img.complete && img.naturalWidth === 0) media.classList.add('missing');
+
+      const dot = document.createElement('button');
+      dot.className = 'car-dot' + (i === 0 ? ' active' : '');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `Слайд ${i + 1}`);
+      dot.addEventListener('click', () => goSlide(i));
+      dotsWrap.appendChild(dot);
+
+      s.addEventListener('click', () => {
+        if (media.classList.contains('missing')) return;
+        lbItems = slides.filter(x => !x.querySelector('.shot-media').classList.contains('missing'));
+        lbIdx = lbItems.indexOf(s);
+        showLb();
+      });
+    });
+
+    function activeSlideIndex() {
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, dist = Infinity;
+      slides.forEach((s, i) => {
+        const sc = s.offsetLeft + s.offsetWidth / 2;
+        const d = Math.abs(sc - center);
+        if (d < dist) { dist = d; best = i; }
+      });
+      return best;
+    }
+
+    function updateDots() {
+      const idx = activeSlideIndex();
+      dotsWrap.querySelectorAll('.car-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === slides.length - 1;
+    }
+
+    function goSlide(i) {
+      const s = slides[Math.max(0, Math.min(slides.length - 1, i))];
+      track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: 'smooth' });
+    }
+
+    prevBtn.addEventListener('click', () => goSlide(activeSlideIndex() - 1));
+    nextBtn.addEventListener('click', () => goSlide(activeSlideIndex() + 1));
+    track.addEventListener('scroll', () => requestAnimationFrame(updateDots), { passive: true });
+    updateDots();
+
+    function showLb() {
+      const s = lbItems[lbIdx]; if (!s) return;
+      $('lb-img').src = s.querySelector('img').currentSrc || s.querySelector('img').src;
+      $('lb-title').textContent = s.dataset.title || '';
+      $('lb-desc').textContent = s.dataset.desc || '';
+      $('lb-prev').style.display = $('lb-next').style.display = lbItems.length > 1 ? 'grid' : 'none';
+      $('lightbox').classList.add('open');
+    }
+    const closeLb = () => $('lightbox').classList.remove('open');
+    $('lb-close').addEventListener('click', closeLb);
+    $('lightbox').addEventListener('click', e => { if (e.target === $('lightbox')) closeLb(); });
+    $('lb-prev').addEventListener('click', () => { lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length; showLb(); });
+    $('lb-next').addEventListener('click', () => { lbIdx = (lbIdx + 1) % lbItems.length; showLb(); });
+    window.addEventListener('keydown', e => {
+      if (!$('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft' && lbItems.length > 1) { lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length; showLb(); }
+      if (e.key === 'ArrowRight' && lbItems.length > 1) { lbIdx = (lbIdx + 1) % lbItems.length; showLb(); }
+    });
+
+    /* GitHub Releases */
+    async function fetchWin() {
       try {
         const res = await fetch(`https://api.github.com/repos/${WIN_REPO}/releases/latest`);
         if (!res.ok) return;
         const rel = await res.json();
         const tag = rel.tag_name || 'v2.0.0';
-        const asset = (rel.assets || []).find(a => a.name.endsWith('-win-Setup.exe'))
-                   || (rel.assets || []).find(a => a.name.endsWith('-Setup.exe'))
-                   || (rel.assets || []).find(a => a.name.endsWith('.exe'));
-
-        winVersionChip.textContent = tag;
-        if (asset) {
-          const size = formatBytes(asset.size);
-          winDownloadBtn.href = asset.browser_download_url;
-          winDownloadText.textContent = `Скачать для Windows ${tag} · ${size}`;
-          winReleaseBadge = `Helinstaller Windows ${tag} · ${size}`;
+        const a = (rel.assets || []).find(x => x.name.endsWith('-win-Setup.exe'))
+               || (rel.assets || []).find(x => x.name.endsWith('-Setup.exe'))
+               || (rel.assets || []).find(x => x.name.endsWith('.exe'));
+        $('win-chip').textContent = tag;
+        if (a) {
+          const sz = formatBytes(a.size);
+          $('win-dl').href = a.browser_download_url;
+          $('win-dl-txt').textContent = `Скачать для Windows ${tag} · ${sz}`;
+          winBadge = `Helinstaller Windows ${tag} · ${sz}`;
         } else {
-          winDownloadText.textContent = `Скачать для Windows ${tag}`;
-          winReleaseBadge = `Helinstaller Windows ${tag}`;
+          $('win-dl-txt').textContent = `Скачать для Windows ${tag}`;
+          winBadge = `Helinstaller Windows ${tag}`;
         }
-
-        if (currentPlatform === 'windows') heroVersionTag.textContent = winReleaseBadge;
-      } catch (e) {
-        console.warn("Win release fetch skipped:", e);
-      }
+        if (currentPlatform === 'windows') $('hero-tag').textContent = winBadge;
+      } catch {}
     }
 
-    async function fetchAndroidRelease() {
-      const fallbackUrl = `https://github.com/${AND_REPO}/releases/latest`;
+    async function fetchAnd() {
+      const fb = `https://github.com/${AND_REPO}/releases/latest`;
       try {
         const res = await fetch(`https://api.github.com/repos/${AND_REPO}/releases/latest`);
-        if (!res.ok) throw new Error('no android release');
+        if (!res.ok) throw 0;
         const rel = await res.json();
         const tag = rel.tag_name || '';
-        const asset = (rel.assets || []).find(a => a.name.endsWith('.apk'));
-
-        if (asset) {
-          const size = formatBytes(asset.size);
-          andVersionChip.textContent = tag || 'APK';
-          andDownloadBtn.href = asset.browser_download_url;
-          andDownloadText.textContent = `Скачать для Android ${tag} · ${size}`;
-          andReleaseBadge = `Helinstaller Mobile ${tag} · ${size}`;
-
-          qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(asset.browser_download_url)}&color=21005D&bgcolor=FFFFFF`;
-          qrTitle.innerHTML = `<svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14z"/></svg> Helinstaller Mobile ${tag}`;
-          qrDesc.textContent = `Прямая загрузка APK (${size}) камерой смартфона`;
-          qrBox.style.display = 'grid';
+        const a = (rel.assets || []).find(x => x.name.endsWith('.apk'));
+        if (a) {
+          const sz = formatBytes(a.size);
+          $('and-chip').textContent = tag || 'APK';
+          $('and-dl').href = a.browser_download_url;
+          $('and-dl-txt').textContent = `Скачать для Android ${tag} · ${sz}`;
+          andBadge = `Helinstaller Mobile ${tag} · ${sz}`;
+          $('qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(a.browser_download_url)}&color=21005D&bgcolor=FFFFFF`;
+          $('qr-title').innerHTML = `<svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14z"/></svg> Helinstaller Mobile ${tag}`;
+          $('qr-desc').textContent = `Прямая загрузка APK (${sz}) камерой смартфона`;
         } else {
-          setQrFallback(fallbackUrl);
+          $('qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(fb)}&color=21005D&bgcolor=FFFFFF`;
         }
-
-        if (currentPlatform === 'android') heroVersionTag.textContent = andReleaseBadge;
+        if (currentPlatform === 'android') $('hero-tag').textContent = andBadge;
       } catch {
-        setQrFallback(fallbackUrl);
+        $('qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(fb)}&color=21005D&bgcolor=FFFFFF`;
+        $('qr-desc').textContent = "Открой страницу релизов Android со смартфона";
       }
-    }
-
-    function setQrFallback(url) {
-      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(url)}&color=21005D&bgcolor=FFFFFF`;
-      qrDesc.textContent = "Открой страницу релизов Android со смартфона";
-      qrBox.style.display = 'grid';
-    }
-
-    function detectPlatform() {
-      return /android/i.test(navigator.userAgent || '') ? 'android' : 'windows';
     }
 
     window.addEventListener('resize', () => {
-      moveGlider(platGlider, currentPlatform === 'windows' ? platWinBtn : platAndBtn, document.querySelector('.platform-switch'));
+      movePlatGlider();
       moveInnerGlider(currentPlatform === 'windows' ? 'win' : 'and');
+      updateDots();
     });
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Восстановление темы
-      let savedScheme = null;
-      let savedAccent = null;
-      try {
-        savedScheme = localStorage.getItem('heli_scheme');
-        savedAccent = localStorage.getItem('heli_accent');
-      } catch {}
-
-      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-      applyColorScheme(savedScheme || (prefersLight ? 'light' : 'dark'));
-
-      if (savedAccent) {
-        const sw = document.querySelector(`.swatch[data-accent="${savedAccent}"]`);
-        if (sw) setAccent(sw);
-      }
-
-      selectPlatform(detectPlatform());
-      fetchWinRelease();
-      fetchAndroidRelease();
+      let s = null, ac = null;
+      try { s = localStorage.getItem('heli_scheme'); ac = localStorage.getItem('heli_accent'); } catch {}
+      applyScheme(s || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+      if (ac) { const sw = document.querySelector(`.swatch[data-accent="${ac}"]`); if (sw) setAccent(sw); }
+      selectPlatform(/android/i.test(navigator.userAgent || '') ? 'android' : 'windows');
+      fetchWin();
+      fetchAnd();
     });
   </script>
 </body>
